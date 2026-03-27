@@ -1,0 +1,6 @@
+{
+  "nome": "fibonacci",
+  "descricao": "Fibonacci recursivo ingênuo — intencionalmente O(2^n) para estresse de CPU.",
+  "n_padrao": 40,
+  "tipo_resultado": "inteiro"
+}
