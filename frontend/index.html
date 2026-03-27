@@ -97,6 +97,45 @@
         }).join('');
     }
 
+    function renderizarResumo(resultados) {
+      const porMetodo = {};
+      for (const r of resultados) {
+        if (!porMetodo[r.metodo]) {
+          porMetodo[r.metodo] = { tempos: [], processamento: [], rede: [] };
+        }
+        porMetodo[r.metodo].tempos.push(r.tempo_total_ms);
+        porMetodo[r.metodo].processamento.push(r.tempo_processamento_ms);
+        porMetodo[r.metodo].rede.push(r.tempo_rede_ms);
+      }
+
+      const linhas = Object.entries(porMetodo).map(([metodo, dados]) => {
+        const calcMedia = arr => (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(5);
+        const calcDesvio = arr => {
+          const media = arr.reduce((a, b) => a + b, 0) / arr.length;
+          const variancia = arr.reduce((a, v) => a + Math.pow(v - media, 2), 0) / arr.length;
+          return Math.sqrt(variancia).toFixed(5);
+        };
+
+        return `<tr>
+          <td><strong>${metodo}</strong></td>
+          <td>${calcMedia(dados.tempos)} ± ${calcDesvio(dados.tempos)}</td>
+          <td>${calcMedia(dados.processamento)}</td>
+          <td>${calcMedia(dados.rede)}</td>
+        </tr>`;
+      }).join('');
+
+      return `<h3>Resumo (Médias)</h3>
+        <table style="margin-bottom: 2rem;">
+          <thead><tr>
+            <th>Método</th>
+            <th>Tempo Total ± Desvio</th>
+            <th>Processamento</th>
+            <th>Rede</th>
+          </tr></thead>
+          <tbody>${linhas}</tbody>
+        </table>`;
+    }
+
     function renderizarTabela(resultados) {
       const colunas = ['metodo','linguagem','ambiente','algoritmo','entrada',
                        'tempo_total_ms','tempo_processamento_ms','tempo_rede_ms'];
@@ -105,7 +144,8 @@
         `<tr>${colunas.map(coluna => `<td>${typeof resultado[coluna] === 'number' ? resultado[coluna].toFixed(5) : resultado[coluna]}</td>`).join('')}</tr>`
       ).join('');
       document.getElementById('container-tabela').innerHTML =
-        `<table><thead><tr>${cabecalho}</tr></thead><tbody>${linhas}</tbody></table>`;
+        renderizarResumo(resultados) +
+        `<h3>Detalhes (Todas as 150 medições)</h3><table><thead><tr>${cabecalho}</tr></thead><tbody>${linhas}</tbody></table>`;
     }
 
     document.getElementById('botao-executar').addEventListener('click', async () => {
