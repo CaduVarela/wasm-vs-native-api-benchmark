@@ -65,7 +65,7 @@
     try {
       await Promise.all([
         carregarWasmGo(),
-        init().then(() => { funcaoWasmRust = executar_algoritmo; }),
+        init('./wasm/rust-pkg/wasm_rust_bg.wasm').then(() => { funcaoWasmRust = executar_algoritmo; }),
       ]);
       definirProgresso('Módulos WASM prontos.');
     } catch (erro) {
@@ -92,7 +92,7 @@
       }
       document.getElementById('estatisticas').innerHTML = Object.entries(porMetodo)
         .map(([metodo, tempos]) => {
-          const media = (tempos.reduce((acumulador, valor) => acumulador + valor, 0) / tempos.length).toFixed(2);
+          const media = (tempos.reduce((acumulador, valor) => acumulador + valor, 0) / tempos.length).toFixed(5);
           return `<div class="card-estatistica"><strong>${metodo}</strong><span>${media} ms</span></div>`;
         }).join('');
     }
@@ -102,7 +102,7 @@
                        'tempo_total_ms','tempo_processamento_ms','tempo_rede_ms'];
       const cabecalho = colunas.map(coluna => `<th>${coluna}</th>`).join('');
       const linhas = resultados.map(resultado =>
-        `<tr>${colunas.map(coluna => `<td>${typeof resultado[coluna] === 'number' ? resultado[coluna].toFixed(3) : resultado[coluna]}</td>`).join('')}</tr>`
+        `<tr>${colunas.map(coluna => `<td>${typeof resultado[coluna] === 'number' ? resultado[coluna].toFixed(5) : resultado[coluna]}</td>`).join('')}</tr>`
       ).join('');
       document.getElementById('container-tabela').innerHTML =
         `<table><thead><tr>${cabecalho}</tr></thead><tbody>${linhas}</tbody></table>`;
