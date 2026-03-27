@@ -1,0 +1,10 @@
+/home/carlos_almeida/privado/tcc/wasm-compare/backend-rust/target/release/deps/actix_rt-d3807d66d300fcf2.d: /home/carlos_almeida/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/actix-rt-2.11.0/src/lib.rs /home/carlos_almeida/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/actix-rt-2.11.0/src/arbiter.rs /home/carlos_almeida/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/actix-rt-2.11.0/src/runtime.rs /home/carlos_almeida/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/actix-rt-2.11.0/src/system.rs
+
+/home/carlos_almeida/privado/tcc/wasm-compare/backend-rust/target/release/deps/libactix_rt-d3807d66d300fcf2.rlib: /home/carlos_almeida/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/actix-rt-2.11.0/src/lib.rs /home/carlos_almeida/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/actix-rt-2.11.0/src/arbiter.rs /home/carlos_almeida/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/actix-rt-2.11.0/src/runtime.rs /home/carlos_almeida/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/actix-rt-2.11.0/src/system.rs
+
+/home/carlos_almeida/privado/tcc/wasm-compare/backend-rust/target/release/deps/libactix_rt-d3807d66d300fcf2.rmeta: /home/carlos_almeida/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/actix-rt-2.11.0/src/lib.rs /home/carlos_almeida/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/actix-rt-2.11.0/src/arbiter.rs /home/carlos_almeida/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/actix-rt-2.11.0/src/runtime.rs /home/carlos_almeida/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/actix-rt-2.11.0/src/system.rs
+
+/home/carlos_almeida/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/actix-rt-2.11.0/src/lib.rs:
+/home/carlos_almeida/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/actix-rt-2.11.0/src/arbiter.rs:
+/home/carlos_almeida/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/actix-rt-2.11.0/src/runtime.rs:
+/home/carlos_almeida/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/actix-rt-2.11.0/src/system.rs:

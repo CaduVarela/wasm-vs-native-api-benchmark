@@ -1,0 +1,7 @@
+/home/carlos_almeida/privado/tcc/wasm-compare/backend-rust/target/release/deps/num_conv-e34d0a2928b100b7.d: /home/carlos_almeida/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/num-conv-0.2.1/src/lib.rs
+
+/home/carlos_almeida/privado/tcc/wasm-compare/backend-rust/target/release/deps/libnum_conv-e34d0a2928b100b7.rlib: /home/carlos_almeida/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/num-conv-0.2.1/src/lib.rs
+
+/home/carlos_almeida/privado/tcc/wasm-compare/backend-rust/target/release/deps/libnum_conv-e34d0a2928b100b7.rmeta: /home/carlos_almeida/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/num-conv-0.2.1/src/lib.rs
+
+/home/carlos_almeida/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/num-conv-0.2.1/src/lib.rs:

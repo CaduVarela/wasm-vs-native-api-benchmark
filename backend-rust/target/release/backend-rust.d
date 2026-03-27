@@ -1,0 +1,1 @@
+/home/carlos_almeida/privado/tcc/wasm-compare/backend-rust/target/release/backend-rust: /home/carlos_almeida/privado/tcc/wasm-compare/backend-rust/src/algoritmos/fibonacci.rs /home/carlos_almeida/privado/tcc/wasm-compare/backend-rust/src/algoritmos/mod.rs /home/carlos_almeida/privado/tcc/wasm-compare/backend-rust/src/main.rs
