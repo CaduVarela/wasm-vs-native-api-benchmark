@@ -1,0 +1,1 @@
+/home/carlos_almeida/privado/tcc/wasm-compare/wasm-rust/target/wasm32-unknown-unknown/release/wasm_rust.wasm: /home/carlos_almeida/privado/tcc/wasm-compare/wasm-rust/src/algoritmos/fibonacci.rs /home/carlos_almeida/privado/tcc/wasm-compare/wasm-rust/src/algoritmos/mod.rs /home/carlos_almeida/privado/tcc/wasm-compare/wasm-rust/src/lib.rs
