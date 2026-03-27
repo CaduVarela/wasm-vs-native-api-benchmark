@@ -1,10 +1,10 @@
-# WASM Benchmark — Algoritmos Modulares
+# WASM Benchmark - Algoritmos Modulares
 
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
-**Objetivo:** Construir um sistema de benchmark onde algoritmos CPU-intensivos são módulos desacoplados plugados em uma infraestrutura compartilhada — adicionar um novo algoritmo exige apenas implementar 3 arquivos (js/go/rust) sem alterar o runner.
+**Objetivo:** Construir um sistema de benchmark onde algoritmos CPU-intensivos são módulos desacoplados plugados em uma infraestrutura compartilhada - adicionar um novo algoritmo exige apenas implementar 3 arquivos (js/go/rust) sem alterar o runner.
 
-**Arquitetura:** A árvore `algoritmos/` contém um subdiretório por algoritmo. Cada algoritmo expõe a mesma interface (`executar(n) → resultado`) em todas as linguagens. As APIs backend e os módulos WASM registram algoritmos automaticamente via padrão de registro. O runner é agnóstico ao algoritmo: descobre todos via registro e usa o mesmo harness de temporização para todos. A API HTTP aceita `{ algoritmo, n }` — nenhum endpoint novo é necessário ao adicionar algoritmos.
+**Arquitetura:** A árvore `algoritmos/` contém um subdiretório por algoritmo. Cada algoritmo expõe a mesma interface (`executar(n) → resultado`) em todas as linguagens. As APIs backend e os módulos WASM registram algoritmos automaticamente via padrão de registro. O runner é agnóstico ao algoritmo: descobre todos via registro e usa o mesmo harness de temporização para todos. A API HTTP aceita `{ algoritmo, n }` - nenhum endpoint novo é necessário ao adicionar algoritmos.
 
 **Stack:** Node v22, Rust 1.93 + cargo, wasm-pack (instalar), Go 1.24 (instalar), wasm32-unknown-unknown target, actix-web 4 (HTTP Rust), net/http stdlib (HTTP Go), npx http-server (servidor frontend).
 
@@ -129,11 +129,11 @@ wasm-compare/
 ### Como adicionar um novo algoritmo
 
 1. Criar `algoritmos/<nome>/especificacao.json`, `implementacao.js`, `implementacao.go`, `implementacao.rs`
-2. `backend-go/algoritmos/<nome>.go` — chama `Registrar("<nome>", executar)`
-3. `backend-rust/src/algoritmos/<nome>.rs` — `pub fn executar(n: u32) -> u64`; adicionar entrada em `mod.rs`
-4. `wasm-go/algoritmos/<nome>.go` — chama `Registrar("<nome>", executar)`
-5. `wasm-rust/src/algoritmos/<nome>.rs` — `pub fn executar(n: u32) -> u64`; adicionar `match arm` em `mod.rs`
-6. `frontend/algoritmos.js` — importar e registrar
+2. `backend-go/algoritmos/<nome>.go` - chama `Registrar("<nome>", executar)`
+3. `backend-rust/src/algoritmos/<nome>.rs` - `pub fn executar(n: u32) -> u64`; adicionar entrada em `mod.rs`
+4. `wasm-go/algoritmos/<nome>.go` - chama `Registrar("<nome>", executar)`
+5. `wasm-rust/src/algoritmos/<nome>.rs` - `pub fn executar(n: u32) -> u64`; adicionar `match arm` em `mod.rs`
+6. `frontend/algoritmos.js` - importar e registrar
 
 Nenhuma alteração nos servidores HTTP, pontos de entrada WASM ou no runner.
 
@@ -210,7 +210,7 @@ git commit -m "chore: esqueleto do projeto com estrutura modular de algoritmos"
 
 ---
 
-## Tarefa 2: Algoritmo Fibonacci — Especificação e Implementação JS
+## Tarefa 2: Algoritmo Fibonacci - Especificação e Implementação JS
 
 **Arquivos:**
 - Criar: `algoritmos/fibonacci/especificacao.json`
@@ -221,7 +221,7 @@ git commit -m "chore: esqueleto do projeto com estrutura modular de algoritmos"
 ```json
 {
   "nome": "fibonacci",
-  "descricao": "Fibonacci recursivo ingênuo — intencionalmente O(2^n) para estresse de CPU.",
+  "descricao": "Fibonacci recursivo ingênuo - intencionalmente O(2^n) para estresse de CPU.",
   "n_padrao": 40,
   "tipo_resultado": "inteiro"
 }
@@ -314,7 +314,7 @@ func init() {
 	Registrar("fibonacci", fibonacci)
 }
 
-// fibonacci é intencionalmente ingênuo/recursivo — mesma lógica de todas as linguagens.
+// fibonacci é intencionalmente ingênuo/recursivo - mesma lógica de todas as linguagens.
 func fibonacci(n int) int {
 	if n <= 1 {
 		return n
@@ -375,7 +375,7 @@ func manipuladorExecutar(escritor http.ResponseWriter, requisicao *http.Request)
 		return
 	}
 
-	// Medir APENAS a execução do algoritmo — sem overhead de HTTP/JSON.
+	// Medir APENAS a execução do algoritmo - sem overhead de HTTP/JSON.
 	inicio := time.Now()
 	resultado, encontrado := algoritmos.Executar(corpo.Algoritmo, corpo.N)
 	decorrido := time.Since(inicio)
@@ -471,7 +471,7 @@ pub fn criar_registro() -> HashMap<&'static str, FuncaoAlgoritmo> {
 **Passo 2: Escrever `backend-rust/src/algoritmos/fibonacci.rs`**
 
 ```rust
-// Fibonacci recursivo ingênuo — mesma lógica de todas as linguagens.
+// Fibonacci recursivo ingênuo - mesma lógica de todas as linguagens.
 pub fn executar(n: u32) -> u64 {
     if n <= 1 {
         return n as u64;
@@ -525,7 +525,7 @@ async fn manipulador_executar(corpo: web::Json<RequisicaoExecutar>) -> HttpRespo
         None => HttpResponse::NotFound()
             .body(format!("algoritmo não encontrado: {}", corpo.algoritmo)),
         Some(funcao_algoritmo) => {
-            // Medir APENAS a execução do algoritmo — sem overhead de HTTP/JSON.
+            // Medir APENAS a execução do algoritmo - sem overhead de HTTP/JSON.
             let inicio = Instant::now();
             let resultado = funcao_algoritmo(corpo.n);
             let decorrido_ms = inicio.elapsed().as_nanos() as f64 / 1_000_000.0;
@@ -721,7 +721,7 @@ pub fn executar(nome: &str, n: u32) -> Option<u64> {
 **Passo 2: Escrever `wasm-rust/src/algoritmos/fibonacci.rs`**
 
 ```rust
-// Fibonacci recursivo ingênuo — mesma lógica de todas as linguagens.
+// Fibonacci recursivo ingênuo - mesma lógica de todas as linguagens.
 pub fn executar(n: u32) -> u64 {
     if n <= 1 {
         return n as u64;
@@ -768,7 +768,7 @@ git commit -m "feat(wasm-rust): módulo WASM com despacho por registro de algori
 
 ---
 
-## Tarefa 9: Frontend — Registro JS de Algoritmos
+## Tarefa 9: Frontend - Registro JS de Algoritmos
 
 **Arquivos:**
 - Criar: `frontend/algoritmos.js`
@@ -776,7 +776,7 @@ git commit -m "feat(wasm-rust): módulo WASM com despacho por registro de algori
 **Passo 1: Escrever `frontend/algoritmos.js`**
 
 ```js
-// algoritmos.js — registro JS de algoritmos.
+// algoritmos.js - registro JS de algoritmos.
 // Importar cada módulo de algoritmo e registrá-lo aqui.
 // Este é o ÚNICO arquivo a atualizar (no lado JS) ao adicionar um novo algoritmo.
 
@@ -787,7 +787,7 @@ const registro = {
 };
 
 /**
- * executarAlgoritmoJS — executa um algoritmo JS registrado.
+ * executarAlgoritmoJS - executa um algoritmo JS registrado.
  * @param {string} nome
  * @param {number} n
  * @returns {number} resultado
@@ -813,7 +813,7 @@ git commit -m "feat(frontend): registro JS de algoritmos"
 
 ---
 
-## Tarefa 10: Frontend — Runner de Benchmark
+## Tarefa 10: Frontend - Runner de Benchmark
 
 **Arquivos:**
 - Criar: `frontend/runner.js`
@@ -821,7 +821,7 @@ git commit -m "feat(frontend): registro JS de algoritmos"
 **Passo 1: Escrever `frontend/runner.js`**
 
 ```js
-// runner.js — orquestrador agnóstico de benchmark.
+// runner.js - orquestrador agnóstico de benchmark.
 // Carregado como script clássico; recebe dependências injetadas pelo index.html.
 
 const EXECUCOES_AQUECIMENTO = 10;
@@ -884,7 +884,7 @@ async function executarBackend(url, metodo, linguagem, algoritmo, entrada) {
 // ── Exportação pública ─────────────────────────────────────────────────────────
 
 /**
- * executarBenchmark — executa os 5 métodos para um algoritmo e entrada dados.
+ * executarBenchmark - executa os 5 métodos para um algoritmo e entrada dados.
  *
  * @param {object} opcoes
  * @param {string}   opcoes.algoritmo           - nome do algoritmo (ex: "fibonacci")
@@ -928,7 +928,7 @@ async function executarBenchmark({ algoritmo, entrada, executarAlgoritmoJS, func
 }
 
 /**
- * exportarResultadosJSON — dispara download no navegador com o array de resultados.
+ * exportarResultadosJSON - dispara download no navegador com o array de resultados.
  */
 function exportarResultadosJSON(resultados, nomeArquivo = 'benchmark-resultados.json') {
   const blob = new Blob([JSON.stringify(resultados, null, 2)], { type: 'application/json' });
@@ -951,7 +951,7 @@ git commit -m "feat(frontend): runner agnóstico de benchmark de algoritmos"
 
 ---
 
-## Tarefa 11: Frontend — HTML
+## Tarefa 11: Frontend - HTML
 
 **Arquivos:**
 - Criar: `frontend/index.html`
@@ -1095,7 +1095,7 @@ git commit -m "feat(frontend): runner agnóstico de benchmark de algoritmos"
           aoProgresso: (metodo, iteracao, total) =>
             definirProgresso(`[${metodo}] ${iteracao}/${total}`),
         });
-        definirProgresso(`Concluído — ${todosResultados.length} medições.`);
+        definirProgresso(`Concluído - ${todosResultados.length} medições.`);
         renderizarEstatisticas(todosResultados);
         renderizarTabela(todosResultados);
         document.getElementById('botao-exportar').style.display = 'inline';
@@ -1197,9 +1197,9 @@ Compara o mesmo algoritmo em 5 ambientes de execução:
 
 | Método        | Linguagem | Ambiente | Porta |
 |---------------|-----------|----------|-------|
-| `js`          | JS        | frontend | —     |
-| `wasm_go`     | Go        | frontend | —     |
-| `wasm_rust`   | Rust      | frontend | —     |
+| `js`          | JS        | frontend | -     |
+| `wasm_go`     | Go        | frontend | -     |
+| `wasm_rust`   | Rust      | frontend | -     |
 | `backend_go`  | Go        | backend  | 17843 |
 | `backend_rust`| Rust      | backend  | 17844 |
 
@@ -1228,11 +1228,11 @@ npx http-server frontend -p 3000 --cors
 ## Adicionar um Novo Algoritmo
 
 1. Criar `algoritmos/<nome>/especificacao.json`, `implementacao.js`, `implementacao.go`, `implementacao.rs`
-2. `backend-go/algoritmos/<nome>.go` — chama `Registrar("<nome>", executar)`
-3. `backend-rust/src/algoritmos/<nome>.rs` — `pub fn executar(n: u32) -> u64`; adicionar entrada em `mod.rs`
-4. `wasm-go/algoritmos/<nome>.go` — chama `Registrar("<nome>", executar)`
-5. `wasm-rust/src/algoritmos/<nome>.rs` — `pub fn executar(n: u32) -> u64`; adicionar `match arm` em `mod.rs`
-6. `frontend/algoritmos.js` — importar e registrar
+2. `backend-go/algoritmos/<nome>.go` - chama `Registrar("<nome>", executar)`
+3. `backend-rust/src/algoritmos/<nome>.rs` - `pub fn executar(n: u32) -> u64`; adicionar entrada em `mod.rs`
+4. `wasm-go/algoritmos/<nome>.go` - chama `Registrar("<nome>", executar)`
+5. `wasm-rust/src/algoritmos/<nome>.rs` - `pub fn executar(n: u32) -> u64`; adicionar `match arm` em `mod.rs`
+6. `frontend/algoritmos.js` - importar e registrar
 
 Nenhuma alteração nos servidores HTTP, pontos de entrada WASM ou no runner.
 
@@ -1318,7 +1318,7 @@ npx http-server frontend -p 3000 --cors
 # Abrir http://localhost:3000
 # Selecionar fibonacci, definir n=40, clicar "Executar Benchmark"
 # Esperado: 150 linhas na tabela, média ms exibida por método
-# Clicar "Exportar JSON" — baixar benchmark-fibonacci.json com 150 objetos
+# Clicar "Exportar JSON" - baixar benchmark-fibonacci.json com 150 objetos
 ```
 
 **Passo 6: Commit final**
@@ -1338,6 +1338,6 @@ git commit -m "chore: verificação end-to-end concluída"
 | Compilação completa      | `./scripts/compilar.sh`                                                  |
 | Iniciar backends         | `./scripts/iniciar-backends.sh`                                          |
 | Iniciar frontend         | `npx http-server frontend -p 3000 --cors`                                |
-| Backend Go               | `:17843` — `POST /executar` `{"algoritmo":"fibonacci","n":40}`           |
-| Backend Rust             | `:17844` — `POST /executar` `{"algoritmo":"fibonacci","n":40}`           |
+| Backend Go               | `:17843` - `POST /executar` `{"algoritmo":"fibonacci","n":40}`           |
+| Backend Rust             | `:17844` - `POST /executar` `{"algoritmo":"fibonacci","n":40}`           |
 | Listar algoritmos        | `GET /algoritmos` em qualquer backend                                    |

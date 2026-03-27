@@ -4,9 +4,9 @@ Compara o mesmo algoritmo em 5 ambientes de execução:
 
 | Método        | Linguagem | Ambiente | Porta |
 |---------------|-----------|----------|-------|
-| `js`          | JS        | frontend | —     |
-| `wasm_go`     | Go        | frontend | —     |
-| `wasm_rust`   | Rust      | frontend | —     |
+| `js`          | JS        | frontend | -     |
+| `wasm_go`     | Go        | frontend | -     |
+| `wasm_rust`   | Rust      | frontend | -     |
 | `backend_go`  | Go        | backend  | 17843 |
 | `backend_rust`| Rust      | backend  | 17844 |
 
@@ -35,11 +35,11 @@ npx http-server frontend -p 3000 --cors
 ## Adicionar um Novo Algoritmo
 
 1. Criar `algoritmos/<nome>/especificacao.json`, `implementacao.js`, `implementacao.go`, `implementacao.rs`
-2. `backend-go/algoritmos/<nome>.go` — chama `Registrar("<nome>", executar)`
-3. `backend-rust/src/algoritmos/<nome>.rs` — `pub fn executar(n: u32) -> u64`; adicionar entrada em `mod.rs`
-4. `wasm-go/algoritmos/<nome>.go` — chama `Registrar("<nome>", executar)`
-5. `wasm-rust/src/algoritmos/<nome>.rs` — `pub fn executar(n: u32) -> u64`; adicionar `match arm` em `mod.rs`
-6. `frontend/algoritmos.js` — importar e registrar
+2. `backend-go/algoritmos/<nome>.go` - chama `Registrar("<nome>", executar)`
+3. `backend-rust/src/algoritmos/<nome>.rs` - `pub fn executar(n: u32) -> u64`; adicionar entrada em `mod.rs`
+4. `wasm-go/algoritmos/<nome>.go` - chama `Registrar("<nome>", executar)`
+5. `wasm-rust/src/algoritmos/<nome>.rs` - `pub fn executar(n: u32) -> u64`; adicionar `match arm` em `mod.rs`
+6. `frontend/algoritmos.js` - importar e registrar
 
 Nenhuma alteração nos servidores HTTP, pontos de entrada WASM ou no runner.
 

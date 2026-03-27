@@ -167,7 +167,7 @@
           aoProgresso: (metodo, iteracao, total) =>
             definirProgresso(`[${metodo}] ${iteracao}/${total}`),
         });
-        definirProgresso(`Concluído — ${todosResultados.length} medições.`);
+        definirProgresso(`Concluído - ${todosResultados.length} medições.`);
         renderizarEstatisticas(todosResultados);
         renderizarTabela(todosResultados);
         document.getElementById('botao-exportar').style.display = 'inline';
